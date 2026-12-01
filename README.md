@@ -26,7 +26,7 @@ original source of the MCND instances (see [References](#references)).
 | `MCNDsmallComVar/` | MC-Sml-Var | MCND | JSON | 2000 | 20 nodes, 226 arcs, 40–200 commodities |
 | `MCNDbigCom40/` | MC-Big-40 | MCND | JSON | 2000 | 30 nodes, 519 arcs, 40 commodities |
 | `MCNDbigComVar/` | MC-Big-Var | MCND | JSON | 2000 | 20 nodes / 226 arcs with 40–200 commodities, or 30 nodes / 519 arcs with 40–120 commodities |
-| `MCNDfull/` | MCNDfull | MCND | `.dat` (instance only, see [why](#mcnd-instances)) | 1431 | 20, 30 or 50 nodes; 297–1200 arcs; 100–800 commodities |
+| `MCNDfull/` | MCNDfull | MCND | `.dat` (instance only, see [why](#mcnd-instances)) | 1600 | 20, 30 or 50 nodes; 297–1200 arcs; 100–800 commodities |
 | `GA/` | GA-10-100 | GA | JSON | 2000 | 10 bins, 100 items |
 | `GA_20400/` | GA-20-400 | GA | JSON | 2000 | 20 bins, 400 items |
 
@@ -46,7 +46,7 @@ File names are `<base>[x<m>]-<id>.json`:
   3 × 40 = 120 commodities). Without it the instance keeps the 40 commodities of the original;
 - `<id>` is the seed of the perturbation.
 
-`MCNDfull/` holds 36 classes `pN1`…`pN36` with about 40 instances each (`pN<class>_<id>.dat`):
+`MCNDfull/` holds 40 classes `pN1`…`pN40` with 40 instances each (`pN<class>_<id>.dat`). All the instances of a class have the same size:
 
 | Classes | Nodes | Arcs | Commodities |
 |---|---|---|---|
@@ -59,12 +59,13 @@ File names are `<base>[x<m>]-<id>.json`:
 | `pN25`–`pN28` | 30 | 598 | 400 |
 | `pN29`–`pN32` | 30 | 597 | 800 |
 | `pN33`–`pN36` | 50 | 1200 | 100 |
+| `pN37`–`pN40` | 50 | 1200 | 200 |
 
 **Why a different format.** These instances are much larger than the other MCND datasets (up to 1200 arcs and
 800 commodities). In the JSON format, the features and labels contain several $|K|\times|A|$ and $|K|\times|N|$ matrices
-for each instance. A single file would take up to about 80 MB, and the whole dataset about 40 GB, roughly 20 times
+for each instance. A single file would take up to about 80 MB, and the whole dataset about 45 GB, roughly 20 times
 its current size. `MCNDfull/` therefore
-stores only the instance, in the compact `.dat` format (see [below](#dat-format-mcndfull)), so the whole folder takes about 2 GB.
+stores only the instance, in the compact `.dat` format (see [below](#dat-format-mcndfull)), so the whole folder takes about 2.5 GB.
 The features, if needed, can be recomputed from the instance with Instances.jl.
 In BundleNetwork.jl, the reference values of the Lagrangian dual for these instances are stored separately
 (`golds/MCNDfull/gold.json`).
